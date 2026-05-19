@@ -1,0 +1,76 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #000000;
+  color: #e5e5e5;
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+#app { max-width: 640px; margin: 0 auto; }
+
+header { text-align: center; margin-bottom: 24px; }
+header h1 { font-size: 1.6rem; margin-bottom: 8px; color: #fff; }
+header .desc { color: #999; font-size: 0.95rem; }
+
+.card {
+  background: #0d0d0d;
+  border: 1px solid #222;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.field { margin-bottom: 16px; display: flex; flex-direction: column; }
+.field label { font-size: 0.85rem; margin-bottom: 6px; color: #bbb; }
+.field input, .field select {
+  background: #1a1a1a;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  outline: none;
+}
+.field input:focus, .field select:focus { border-color: #555; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.btn {
+  background: #1a1a1a;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.btn:hover { background: #222; }
+.btn.primary { background: #2563eb; border-color: #2563eb; }
+.btn.primary:hover { background: #1d4ed8; }
+.btn.danger { background: #7f1d1d; border-color: #7f1d1d; }
+.btn.danger:hover { background: #991b1b; }
+
+.alerta {
+  margin-top: 16px;
+  padding: 10px;
+  background: #1a1a1a;
+  border-left: 3px solid #facc15;
+  color: #facc15;
+  font-size: 0.9rem;
+  border-radius: 4px;
+}
+
+.resumo {
+  margin-top: 24px;
+  padding: 16px;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 8px;
+}
+.resumo h2 { margin-bottom: 12px; color: #fff; font-size: 1.1rem; }
+.resumo p { margin-bottom: 6px; font-size: 0.95rem; }
+.mensagem { margin-top: 12px; font-style: italic; color: #cbd5e1; }
+
+.energia-baixa { color: #ef4444; font-weight: bold; }
+.energia-media { color: #facc15; font-weight: bold; }
+.energia-alta { color: #22c55e; font-weight: bold; }

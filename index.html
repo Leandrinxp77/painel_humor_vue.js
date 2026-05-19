@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Interativo de Humor da Semana</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Painel Interativo de Humor da Semana</h1>
+      <p class="desc">
+        Informe como você está se sentindo hoje e receba uma mensagem personalizada
+        baseada no seu humor e nível de energia.
+      </p>
+    </header>
+
+    <main class="card">
+      <div class="field">
+        <label>Nome do aluno</label>
+        <input type="text" v-model="nome" placeholder="Digite seu nome" />
+      </div>
+
+      <div class="field">
+        <label>Dia da semana</label>
+        <select v-model="diaSelecionado">
+          <option value="" disabled>Selecione um dia</option>
+          <option v-for="dia in dias" :key="dia" :value="dia">{{ dia }}</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Humor atual</label>
+        <input type="text" v-model="humor" placeholder="Ex: feliz, cansado, animado..." />
+      </div>
+
+      <div class="field">
+        <label>Nível de energia (1 a 10)</label>
+        <input type="number" min="1" max="10" v-model.number="energia" />
+      </div>
+
+      <div class="actions">
+        <button v-on:click="mostrarResumo" class="btn primary">Mostrar resumo</button>
+        <button v-on:click="esconderResumo" class="btn">Esconder resumo</button>
+        <button v-on:click="limparCampos" class="btn danger">Limpar campos</button>
+      </div>
+
+      <p v-if="!nome" class="alerta">⚠️ Informe o nome do aluno para continuar.</p>
+
+      <section v-show="exibirResumo && nome" class="resumo">
+        <h2>Resumo</h2>
+        <p><strong>Nome:</strong> {{ nome }}</p>
+        <p><strong>Dia:</strong> {{ diaSelecionado || '—' }}</p>
+        <p><strong>Humor:</strong> {{ humor || '—' }}</p>
+        <p>
+          <strong>Energia:</strong>
+          <span v-bind:class="classeEnergia">{{ energia }}</span>
+        </p>
+        <p class="mensagem">{{ mensagemPersonalizada }}</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
